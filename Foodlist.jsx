@@ -1,13 +1,10 @@
-import FoodCard from "./FoodCard";
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+import { BrowserRouter } from "react-router-dom";
 
-function FoodList({ products }) {
-  return (
-    <div>
-      {products.map((product) => (
-        <FoodCard key={product.code} product={product} />
-      ))}
-    </div>
-  );
-}
-
-export default FoodList;
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+);

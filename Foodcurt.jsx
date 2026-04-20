@@ -1,21 +1,28 @@
-function FoodCard({ product }) {
+import SearchBar from "../components/SearchBar";
+import FoodList from "../components/FoodList";
+import ErrorMessage from "../components/ErrorMessage";
+import useFoodSearch from "../hooks/useFoodSearch";
+
+function HomePage() {
+  const { results, loading, error, searchFood } = useFoodSearch();
+
   return (
-    <div className="card">
-      <h3>{product.product_name || "No Name"}</h3>
+    <div>
+      <SearchBar onSearch={searchFood} />
 
-      <p>{product.brands || "Unknown Brand"}</p>
+      {loading && <p>Loading...</p>}
 
-      <img
-        src={product.image_small_url || "https://via.placeholder.com/100"}
-        alt={product.product_name}
-      />
+      {error && <ErrorMessage message={error} />}
 
-      <p>Calories: {product.nutriments?.["energy-kcal_100g"] || "N/A"}</p>
-      <p>Protein: {product.nutriments?.proteins_100g || "N/A"}</p>
-      <p>Carbs: {product.nutriments?.carbohydrates_100g || "N/A"}</p>
-      <p>Fat: {product.nutriments?.fat_100g || "N/A"}</p>
+      {!loading && results.length === 0 && !error && (
+        <p>Search for a food...</p>
+      )}
+
+      {!loading && results.length > 0 && (
+        <FoodList products={results} />
+      )}
     </div>
   );
 }
 
-export default FoodCard;
+export default HomePage;
