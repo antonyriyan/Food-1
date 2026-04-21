@@ -1,28 +1,27 @@
-import SearchBar from "../components/SearchBar";
-import FoodList from "../components/FoodList";
-import ErrorMessage from "../components/ErrorMessage";
-import useFoodSearch from "../hooks/useFoodSearch";
+import { AppBar, Toolbar, Typography, Button, Badge } from "@mui/material";
+import { NavLink } from "react-router-dom";
+import { useSelector } from "react-redux";
 
-function HomePage() {
-  const { results, loading, error, searchFood } = useFoodSearch();
+export default function NavBar() {
+  const count = useSelector((state) => state.saved.items.length);
 
   return (
-    <div>
-      <SearchBar onSearch={searchFood} />
+    <AppBar position="static">
+      <Toolbar sx={{ justifyContent: "space-between" }}>
+        <Typography variant="h6">FoodFacts</Typography>
 
-      {loading && <p>Loading...</p>}
+        <div>
+          <Button color="inherit" component={NavLink} to="/">
+            Home
+          </Button>
 
-      {error && <ErrorMessage message={error} />}
-
-      {!loading && results.length === 0 && !error && (
-        <p>Search for a food...</p>
-      )}
-
-      {!loading && results.length > 0 && (
-        <FoodList products={results} />
-      )}
-    </div>
+          <Button color="inherit" component={NavLink} to="/saved">
+            <Badge badgeContent={count} color="secondary">
+              Saved
+            </Badge>
+          </Button>
+        </div>
+      </Toolbar>
+    </AppBar>
   );
 }
-
-export default HomePage;

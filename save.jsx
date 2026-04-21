@@ -1,31 +1,11 @@
-import { useNavigate } from "react-router-dom";
+import { Typography } from "@mui/material";
 
-function SavedPage({ saved, dispatch }) {
-  const navigate = useNavigate();
-
-  if (saved.length === 0) return <p>No saved items</p>;
+export default function NutritionRow({ label, value }) {
+  if (!value) return null;
 
   return (
-    <div>
-      {saved.map((item) => (
-        <div key={item.code}>
-          <h3>{item.product_name}</h3>
-
-          <button onClick={() => navigate(`/product/${item.code}`)}>
-            View
-          </button>
-
-          <button
-            onClick={() =>
-              dispatch({ type: "REMOVE", code: item.code })
-            }
-          >
-            Remove
-          </button>
-        </div>
-      ))}
-    </div>
+    <Typography>
+      {label}: {value}
+    </Typography>
   );
 }
-
-export default SavedPage;

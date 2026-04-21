@@ -1,66 +1,22 @@
-import { useParams, useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
-import axios from "axios";
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
 
-function DetailPage({ saved, dispatch }) {
-  const { barcode } = useParams();
-  const navigate = useNavigate();
+import { Provider } from "react-redux";
+import { store } from "./store";
 
-  const [product, setProduct] = useState(null);
-  const [loading, setLoading] = useState(true);
+import { BrowserRouter } from "react-router-dom";
 
-  useEffect(() => {
-    let cancelled = false;
+import { ThemeProvider, CssBaseline } from "@mui/material";
+import theme from "./theme";
 
-    const fetchData = async () => {
-      try {
-        const res = await axios.get(
-          `https://world.openfoodfacts.org/api/v0/product/${barcode}.json`
-        );
-
-        if (!cancelled) {
-          setProduct(res.data.product);
-          setLoading(false);
-        }
-      } catch (err) {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [barcode]);
-
-  if (loading) return <p>Loading...</p>;
-
-  if (!product) return <p>No data found</p>;
-
-  const isSaved = saved.some((p) => p.code === barcode);
-
-  return (
-    <div>
-      <button onClick={() => navigate(-1)}>Back</button>
-
-      <h2>{product.product_name}</h2>
-
-      <p>Calories: {product.nutriments?.["energy-kcal_100g"]}</p>
-
-      <button
-        onClick={() =>
-          dispatch({
-            type: isSaved ? "REMOVE" : "ADD",
-            product,
-            code: barcode,
-          })
-        }
-      >
-        {isSaved ? "Remove" : "Save"}
-      </button>
-    </div>
-  );
-}
-
-export default DetailPage;
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <Provider store={store}>
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </ThemeProvider>
+  </Provider>
+);
